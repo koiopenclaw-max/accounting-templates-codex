@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Precision Accounting | Счетоводни услуги с точност</title>
+  <meta name="description" content="Precision Accounting е счетоводна къща за компании, които изискват прецизност, ясни отчети и предвидим финансов контрол.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #050505;
+      --muted: #5f6368;
+      --line: rgba(5, 5, 5, 0.12);
+      --line-strong: rgba(5, 5, 5, 0.22);
+      --blue: #2563eb;
+      --blue-soft: rgba(37, 99, 235, 0.1);
+      --hero-overlay: linear-gradient(135deg, rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0.45));
+      --section-space: clamp(4rem, 8vw, 8rem);
+      --max: 1200px;
+      --radius: 28px;
+      --shadow: 0 24px 70px rgba(0, 0, 0, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "IBM Plex Sans", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page-shell {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-shell::before,
+    .page-shell::after {
+      content: "";
+      position: fixed;
+      inset: auto auto 10% -12%;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.14), transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .page-shell::after {
+      inset: 12% -8% auto auto;
+      width: 220px;
+      height: 220px;
+    }
+
+    .container {
+      width: min(calc(100% - 2rem), var(--max));
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .section {
+      padding: var(--section-space) 0;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.76rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--blue);
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 36px;
+      height: 1px;
+      background: currentColor;
+    }
+
+    .section-heading {
+      display: grid;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+      max-width: 760px;
+    }
+
+    .section-heading h2,
+    .hero-copy h1 {
+      margin: 0;
+      font-family: "DM Serif Display", serif;
+      font-weight: 400;
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(2.4rem, 5vw, 4.7rem);
+    }
+
+    .section-heading p,
+    .hero-copy p {
+      margin: 0;
+      font-size: 1.02rem;
+      color: rgba(255, 255, 255, 0.82);
+      max-width: 58ch;
+    }
+
+    .site-header {
+      position: absolute;
+      inset: 0 0 auto 0;
+      z-index: 3;
+      padding: 1rem 0;
+    }
+
+    .nav {
+      width: min(calc(100% - 2rem), var(--max));
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.9rem 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(0, 0, 0, 0.22);
+      backdrop-filter: blur(16px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      font-weight: 600;
+      color: #fff;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-size: 0.86rem;
+    }
+
+    .brand-mark {
+      width: 2.6rem;
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: var(--blue);
+      font-family: "DM Serif Display", serif;
+      font-size: 1.35rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      color: rgba(255, 255, 255, 0.86);
+      font-size: 0.95rem;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding-bottom: 0.18rem;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1px;
+      background: var(--blue);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 220ms ease;
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a:focus-visible::after {
+      transform: scaleX(1);
+    }
+
+    .hero {
+      min-height: 100svh;
+      position: relative;
+      display: grid;
+      align-items: end;
+      background:
+        var(--hero-overlay),
+        url("https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=1600&auto=format&fit=crop&q=80") center/cover no-repeat;
+      color: #fff;
+    }
+
+    .hero-grid {
+      min-height: 100svh;
+      display: grid;
+      align-items: end;
+      padding: clamp(7rem, 15vh, 10rem) 0 2rem;
+    }
+
+    .hero-panel {
+      display: grid;
+      gap: 2rem;
+      grid-template-columns: minmax(0, 1.5fr) minmax(280px, 0.85fr);
+      align-items: end;
+      padding: clamp(1.3rem, 2vw, 1.6rem);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(5, 5, 5, 0.28);
+      backdrop-filter: blur(8px);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-copy {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .hero-copy h1 {
+      font-size: clamp(3.8rem, 9vw, 7.6rem);
+      max-width: 9ch;
+    }
+
+    .hero-copy p {
+      font-size: 1.08rem;
+      max-width: 52ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+    }
+
+    .button,
+    .button-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 3rem;
+      padding: 0.9rem 1.3rem;
+      font-weight: 600;
+      transition: transform 220ms ease, background-color 220ms ease, color 220ms ease, border-color 220ms ease;
+    }
+
+    .button {
+      background: var(--blue);
+      color: #fff;
+    }
+
+    .button-secondary {
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #fff;
+      background: transparent;
+    }
+
+    .button:hover,
+    .button-secondary:hover,
+    .button:focus-visible,
+    .button-secondary:focus-visible {
+      transform: translateY(-2px);
+    }
+
+    .hero-meta {
+      display: grid;
+      gap: 1rem;
+      padding-left: 1rem;
+      border-left: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .hero-meta-card {
+      display: grid;
+      gap: 0.35rem;
+    }
+
+    .hero-meta-card span:first-child {
+      font-size: 0.82rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .hero-meta-card strong {
+      font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .stats-ribbon {
+      margin-top: -2.5rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      background: #fff;
+      border: 1px solid var(--line);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.08);
+    }
+
+    .stat-card {
+      padding: 1.4rem;
+      min-height: 220px;
+      display: grid;
+      align-content: space-between;
+      gap: 1.2rem;
+      border-right: 1px solid var(--line);
+    }
+
+    .stat-card:last-child {
+      border-right: none;
+    }
+
+    .stat-card span {
+      color: var(--muted);
+      font-size: 0.95rem;
+      max-width: 18ch;
+    }
+
+    .stat-card strong {
+      font-size: clamp(3rem, 8vw, 6.2rem);
+      line-height: 0.85;
+      color: var(--text);
+      font-weight: 700;
+      letter-spacing: -0.05em;
+    }
+
+    .stat-card:nth-child(2) strong,
+    .stat-card:nth-child(4) strong {
+      color: var(--blue);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .service-card {
+      padding: 1.5rem;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.92);
+      display: grid;
+      gap: 1.2rem;
+      transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+    }
+
+    .service-card:hover,
+    .service-card:focus-within {
+      transform: translateY(-6px);
+      border-color: rgba(37, 99, 235, 0.4);
+      box-shadow: 0 20px 40px rgba(37, 99, 235, 0.08);
+    }
+
+    .service-index {
+      font-size: 0.82rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--blue);
+      font-weight: 600;
+    }
+
+    .service-card h3 {
+      margin: 0;
+      font-size: 1.35rem;
+      line-height: 1.2;
+    }
+
+    .service-card p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .service-card ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0.7rem;
+      color: var(--text);
+    }
+
+    .service-card li {
+      padding-top: 0.7rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .about-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 90px minmax(0, 1fr);
+      gap: 1rem;
+      padding: 1.25rem 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .timeline-item:last-child {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .timeline-year {
+      font-weight: 700;
+      color: var(--blue);
+      font-size: 1rem;
+    }
+
+    .timeline-content {
+      display: grid;
+      gap: 0.5rem;
+    }
+
+    .timeline-content h3 {
+      margin: 0;
+      font-size: 1.3rem;
+    }
+
+    .timeline-content p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .about-visuals {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .photo-stack {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1rem;
+      align-items: end;
+    }
+
+    .photo-card {
+      position: relative;
+      overflow: hidden;
+      background: #111;
+      min-height: 230px;
+      border-radius: 0 0 var(--radius) 0;
+    }
+
+    .photo-card img {
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(0.08);
+    }
+
+    .photo-caption {
+      padding: 1.1rem 1.2rem;
+      background: #fff;
+      border: 1px solid var(--line);
+      display: grid;
+      gap: 0.45rem;
+    }
+
+    .photo-caption strong {
+      font-size: 1.05rem;
+    }
+
+    .photo-caption p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .contact-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 1rem;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(37, 99, 235, 0.05), rgba(255, 255, 255, 0.95));
+      overflow: hidden;
+    }
+
+    .contact-copy,
+    .contact-form {
+      padding: clamp(1.5rem, 4vw, 2.4rem);
+    }
+
+    .contact-copy {
+      border-right: 1px solid var(--line);
+      display: grid;
+      align-content: start;
+      gap: 1.4rem;
+    }
+
+    .contact-copy h2 {
+      margin: 0;
+      font-family: "DM Serif Display", serif;
+      font-size: clamp(2.2rem, 5vw, 4.2rem);
+      line-height: 0.96;
+      font-weight: 400;
+      letter-spacing: -0.03em;
+    }
+
+    .contact-copy p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 42ch;
+    }
+
+    .contact-links {
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    .contact-links a,
+    .contact-links div {
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .contact-links span {
+      display: block;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .contact-links strong {
+      font-size: 1.08rem;
+    }
+
+    .contact-form form {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    label {
+      display: grid;
+      gap: 0.55rem;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--line-strong);
+      background: rgba(255, 255, 255, 0.88);
+      padding: 0.95rem 1rem;
+      font: inherit;
+      color: var(--text);
+      border-radius: 0;
+      transition: border-color 220ms ease, box-shadow 220ms ease;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+    }
+
+    textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    .submit-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .submit-note {
+      color: var(--muted);
+      font-size: 0.92rem;
+      max-width: 36ch;
+    }
+
+    footer {
+      padding: 1.2rem 0 2rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .footer-row {
+      width: min(calc(100% - 2rem), var(--max));
+      margin: 0 auto;
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 720ms ease, transform 720ms ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1024px) {
+      .stats-grid,
+      .services-grid,
+      .about-layout,
+      .contact-shell,
+      .hero-panel {
+        grid-template-columns: 1fr;
+      }
+
+      .stat-card,
+      .contact-copy {
+        border-right: none;
+      }
+
+      .stat-card {
+        border-bottom: 1px solid var(--line);
+        min-height: auto;
+      }
+
+      .stat-card:last-child {
+        border-bottom: none;
+      }
+
+      .hero-meta {
+        padding-left: 0;
+        padding-top: 1rem;
+        border-left: none;
+        border-top: 1px solid rgba(255, 255, 255, 0.18);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .nav-links {
+        flex-wrap: wrap;
+        gap: 0.8rem 1rem;
+      }
+
+      .hero-grid {
+        padding-top: 8rem;
+      }
+
+      .hero-copy h1 {
+        max-width: 100%;
+      }
+
+      .field-grid,
+      .photo-stack,
+      .timeline-item {
+        grid-template-columns: 1fr;
+      }
+
+      .timeline-item {
+        gap: 0.6rem;
+      }
+
+      .stats-ribbon {
+        margin-top: 0;
+      }
+
+      .contact-shell {
+        border-radius: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <nav class="nav" aria-label="Основна навигация">
+        <a class="brand" href="#top">
+          <span class="brand-mark">P</span>
+          <span>Precision Accounting</span>
+        </a>
+        <div class="nav-links">
+          <a href="#services">Услуги</a>
+          <a href="#about">За нас</a>
+          <a href="#contact">Контакт</a>
+          <a href="tel:+35928881234">+359 2 888 1234</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-panel reveal">
+            <div class="hero-copy">
+              <span class="eyebrow">Счетоводство с дисциплина</span>
+              <h1>Точни числа. Ясни решения.</h1>
+              <p>Подреждаме финансовите процеси на растящи компании с стриктно счетоводно обслужване, навременни справки и контрол, на който може да се разчита всеки месец.</p>
+              <div class="hero-actions">
+                <a class="button" href="#contact">Заявете консултация</a>
+                <a class="button-secondary" href="#services">Вижте услугите</a>
+              </div>
+            </div>
+            <div class="hero-meta">
+              <div class="hero-meta-card">
+                <span>Фокус</span>
+                <strong>Малки и средни предприятия</strong>
+              </div>
+              <div class="hero-meta-card">
+                <span>Обслужване</span>
+                <strong>Счетоводство, ТРЗ и данъчни консултации</strong>
+              </div>
+              <div class="hero-meta-card">
+                <span>Локация</span>
+                <strong>София, с клиенти в цялата страна</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="stats-ribbon">
+        <div class="container">
+          <div class="stats-grid">
+            <article class="stat-card reveal">
+              <span>Години комбиниран практически опит в счетоводство и контролинг</span>
+              <strong>18</strong>
+            </article>
+            <article class="stat-card reveal">
+              <span>Активни компании, които разчитат на месечна отчетност без закъснение</span>
+              <strong>120+</strong>
+            </article>
+            <article class="stat-card reveal">
+              <span>Средно време за отговор по оперативен казус в рамките на работния ден</span>
+              <strong>2ч</strong>
+            </article>
+            <article class="stat-card reveal">
+              <span>Процент дигитализирани документи и облачни работни процеси</span>
+              <strong>96%</strong>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="services">
+        <div class="container">
+          <div class="section-heading reveal">
+            <span class="eyebrow">Услуги</span>
+            <h2>Счетоводен модел, изграден за предвидимост.</h2>
+            <p style="color: var(--muted);">Работим с изчистени процеси, ясни срокове и конкретни отговорности, за да намалим административния шум и да освободим време за управленски решения.</p>
+          </div>
+          <div class="services-grid">
+            <article class="service-card reveal">
+              <span class="service-index">01</span>
+              <h3>Пълно счетоводно обслужване</h3>
+              <p>Организираме дневната документация, месечните приключвания и законовите справки с последователност и контрол.</p>
+              <ul>
+                <li>Осчетоводяване на първични документи</li>
+                <li>ДДС дневници и декларации</li>
+                <li>Месечни и годишни финансови отчети</li>
+              </ul>
+            </article>
+            <article class="service-card reveal">
+              <span class="service-index">02</span>
+              <h3>ТРЗ и административно обслужване</h3>
+              <p>Поддържаме процесите по персонала стегнати, проследими и без излишни забавяния за екипа ви.</p>
+              <ul>
+                <li>Трудови договори и анекси</li>
+                <li>Заплати, болнични и отпуски</li>
+                <li>Декларации към НАП и НОИ</li>
+              </ul>
+            </article>
+            <article class="service-card reveal">
+              <span class="service-index">03</span>
+              <h3>Данъчно и управленско планиране</h3>
+              <p>Превеждаме числата в работещи решения за ликвидност, маржове и финансово планиране.</p>
+              <ul>
+                <li>Преглед на данъчни рискове</li>
+                <li>Бюджети и парични потоци</li>
+                <li>Справки за управление и инвеститори</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="about">
+        <div class="container">
+          <div class="section-heading reveal">
+            <span class="eyebrow">За нас</span>
+            <h2>Изградихме практика, в която дисциплината е услуга.</h2>
+            <p style="color: var(--muted);">Precision Accounting е партньор за компании, които искат не просто коректно осчетоводяване, а стабилна финансова рамка за растеж.</p>
+          </div>
+          <div class="about-layout">
+            <div class="timeline">
+              <article class="timeline-item reveal">
+                <div class="timeline-year">2012</div>
+                <div class="timeline-content">
+                  <h3>Начало с фокус върху оперативна точност</h3>
+                  <p>Стартирахме като бутикова практика за фирми, които търсят стриктна месечна отчетност и директен контакт със старши счетоводител.</p>
+                </div>
+              </article>
+              <article class="timeline-item reveal">
+                <div class="timeline-year">2017</div>
+                <div class="timeline-content">
+                  <h3>Дигитализация на документооборота</h3>
+                  <p>Въведохме централизирани облачни процеси за обмен на документи, вътрешни проверки и архив, достъпен по всяко време.</p>
+                </div>
+              </article>
+              <article class="timeline-item reveal">
+                <div class="timeline-year">2021</div>
+                <div class="timeline-content">
+                  <h3>Надграждане с управленски анализ</h3>
+                  <p>Разширихме услугата с табла за ключови показатели, бюджети и прогнозиране за собственици и финансови мениджъри.</p>
+                </div>
+              </article>
+              <article class="timeline-item reveal">
+                <div class="timeline-year">Днес</div>
+                <div class="timeline-content">
+                  <h3>Екип с ясен стандарт на работа</h3>
+                  <p>Поддържаме компактна експертна структура, която комбинира счетоводство, ТРЗ и данъчен преглед в единна комуникация.</p>
+                </div>
+              </article>
+            </div>
+            <div class="about-visuals">
+              <div class="photo-stack reveal">
+                <figure class="photo-card">
+                  <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=900&auto=format&fit=crop&q=80" alt="Екип в модерна офис среда">
+                </figure>
+                <figure class="photo-card" style="min-height: 180px;">
+                  <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=700&auto=format&fit=crop&q=80" alt="Професионален портрет на финансов консултант">
+                </figure>
+              </div>
+              <div class="photo-caption reveal">
+                <strong>Работим спокойно, но без компромис в контрола.</strong>
+                <p>Всеки клиент има определен ритъм на отчетност, конкретен контакт и прозрачна картина за следващите срокове, плащания и задължения.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="contact">
+        <div class="container">
+          <div class="contact-shell">
+            <div class="contact-copy reveal">
+              <span class="eyebrow">Контакт</span>
+              <h2>Когато ви трябва повече яснота, започваме с разговор.</h2>
+              <p>Споделете какъв е обемът на работа, с какъв софтуер оперирате и къде процесите ви забавят. Ще предложим стъпки, срок и модел на обслужване.</p>
+              <div class="contact-links">
+                <a href="tel:+35928881234">
+                  <span>Телефон</span>
+                  <strong>+359 2 888 1234</strong>
+                </a>
+                <a href="mailto:office@precision-accounting.bg">
+                  <span>Имейл</span>
+                  <strong>office@precision-accounting.bg</strong>
+                </a>
+                <div>
+                  <span>Офис</span>
+                  <strong>бул. България 102, София</strong>
+                </div>
+              </div>
+            </div>
+            <div class="contact-form reveal">
+              <form>
+                <div class="field-grid">
+                  <label>
+                    Име
+                    <input type="text" name="name" placeholder="Вашето име" required>
+                  </label>
+                  <label>
+                    Компания
+                    <input type="text" name="company" placeholder="Име на компания">
+                  </label>
+                </div>
+                <div class="field-grid">
+                  <label>
+                    Имейл
+                    <input type="email" name="email" placeholder="name@company.bg" required>
+                  </label>
+                  <label>
+                    Телефон
+                    <input type="tel" name="phone" placeholder="+359">
+                  </label>
+                </div>
+                <label>
+                  Какво ви е необходимо?
+                  <textarea name="message" placeholder="Опишете текущия обем документи, брой служители, необходимите услуги и важни срокове." required></textarea>
+                </label>
+                <div class="submit-row">
+                  <button class="button" type="submit">Изпратете запитване</button>
+                  <div class="submit-note">Отговаряме в рамките на един работен ден с насоки за следващите стъпки и ориентировъчен модел на обслужване.</div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-row">
+        <span>© 2026 Precision Accounting</span>
+        <span>Счетоводни услуги, ТРЗ и данъчно планиране за компании с високи изисквания.</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.18,
+      rootMargin: "0px 0px -40px 0px"
+    });
+
+    document.querySelectorAll(".reveal").forEach((element) => {
+      observer.observe(element);
+    });
+
+    document.querySelector("form")?.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const button = event.currentTarget.querySelector('button[type="submit"]');
+      const originalText = button.textContent;
+      button.textContent = "Изпратено";
+      button.disabled = true;
+
+      setTimeout(() => {
+        event.currentTarget.reset();
+        button.textContent = originalText;
+        button.disabled = false;
+      }, 1800);
+    });
+  </script>
+</body>
+</html>
